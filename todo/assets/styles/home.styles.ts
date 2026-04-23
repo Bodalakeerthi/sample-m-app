@@ -7,6 +7,23 @@ export const createHomeStyles=(colors:colorScheme)=>{
   safeArea:{
     flex:1
   },
+  actionButton: {
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 60,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: colors.text,
+  },
+  emptyIconContainer:{
+    width:80,
+    height:80,
+    borderRadius:16,
+    alignItems:"center",
+    justifyContent:"center",
+    marginBottom:16,
+    backgroundColor:colors.border,
+  },
   loadingContainer:{
     flex:1,
     alignItems:"center",
@@ -183,21 +200,23 @@ export const createHomeStyles=(colors:colorScheme)=>{
         backgroundColor:colors.border,
     },
     emptyContainer:{
-        flex:1,
         alignItems:"center",
         justifyContent:"center",
         paddingHorizontal:24,
+        paddingVertical: 40,
+        minHeight: 200,
     },
     emptyText:{
-        fontSize:18,
+        fontSize:20,
         fontWeight:"600",
         color:colors.text,
         marginBottom:8,
+        textAlign:"center",
     },
     emptySubtext:{
         fontSize:16,
         textAlign:"center",
-        paddingHorizontal:40,
+        paddingHorizontal:20,
         lineHeight:24,
         color:colors.textMuted,
     }

@@ -21,7 +21,7 @@ export const Header=()=>{
                     <Ionicons name="flash-outline" size={20} color={colors.text} />
                 </LinearGradient>
                 <View>
-                    <Text style={homeStyles.title}>today&apos;s todos</Text>
+                    <Text style={homeStyles.title}>today&apos;s todos   </Text>
                     <Text style={homeStyles.subtitle}>{completedcount} of {totalcount} completed</Text>
                 </View>
             </View>

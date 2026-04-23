@@ -9,14 +9,17 @@ import { api } from "@/convex/_generated/api";
 import { useMutation, useQuery } from "convex/react";
 import { Doc, Id } from "@/convex/_generated/dataModel";
 import Ionicons from "@expo/vector-icons/build/Ionicons";
+import { EmptyState } from "@/components/emptystate";
 
 type todo=Doc<"todo">;
 
-export default function Index() {
-  const { toggleDarkMode,colors } = useTheme();
+export default function Index()
+ {
+  const { colors } = useTheme();
   const homeStyles = createHomeStyles(colors);
   const todos=useQuery(api.todo.getTodos);
   const toggleTodo=useMutation(api.todo.toggleTodo);
+  const deleteTodo=useMutation(api.todo.deleteTodo);
 
   const renderTodoItem=({item}:{item:todo})=>{
     const handleToggleTodo=async(id:Id<"todo">)=>{
@@ -24,7 +27,7 @@ export default function Index() {
         await toggleTodo({id});
       }
       catch(error){
-        Alert.alert("Failed to toggle todo:");
+        Alert.alert("Failed to toggle todo:");     
       }
     }
     return(
@@ -53,9 +56,37 @@ export default function Index() {
             ]}>
               {item.text}
             </Text>
+            <View style={homeStyles.todoActions}>
+              <TouchableOpacity onPress={()=>{}} activeOpacity={0.8}>
+                <LinearGradient colors={colors.gradients.warning} style={homeStyles.actionButton}>
+                  <Ionicons name='pencil' size={16} color={colors.text} />
+                </LinearGradient>
+              </TouchableOpacity>
+              <TouchableOpacity onPress={()=>{handleDeleteTodo(item._id)}} activeOpacity={0.8}>
+                <LinearGradient colors={colors.gradients.danger} style={homeStyles.actionButton}>
+                  <Ionicons name='trash' size={16} color={colors.text} />
+                </LinearGradient>
+              </TouchableOpacity>
+            </View>
           </View>
         </LinearGradient>
       </View>
+    )
+  };
+  const handleDeleteTodo=async(id:Id<"todo">)=>{
+    Alert.alert(
+      "Delete Todo",
+      "Are you sure you want to delete this todo?",
+      [
+        {text:"Cancel", style:"cancel"},
+        {
+          text:"Delete",
+          style:"destructive",
+          onPress:async()=>{
+            deleteTodo({id});
+          }
+        }
+      ]
     )
   };
   return (
@@ -66,11 +97,13 @@ export default function Index() {
       <Header />
       <TodoInput />
       <FlatList
-        data={todos}
+        data={todos || []}
         keyExtractor={(item) => item._id}
         renderItem={renderTodoItem}
         style={homeStyles.todoList}
         contentContainerStyle={homeStyles.todoListContainer}
+        ListEmptyComponent={<EmptyState/>}
+        showsVerticalScrollIndicator={false}
       />
     </SafeAreaView>
     </LinearGradient>
