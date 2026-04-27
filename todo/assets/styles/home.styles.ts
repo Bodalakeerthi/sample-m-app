@@ -199,6 +199,19 @@ export const createHomeStyles=(colors:colorScheme)=>{
         borderRadius:6,
         backgroundColor:colors.border,
     },
+    editContainer:{
+        alignItems:"center",
+        gap:8,
+        marginTop:12,
+    },
+    editInput:{
+        flex:1,
+        paddingHorizontal:12,
+        paddingVertical:10,
+        borderRadius:10,
+        backgroundColor:colors.border,
+        color:colors.text,
+    },
     emptyContainer:{
         alignItems:"center",
         justifyContent:"center",
